@@ -6,6 +6,7 @@ const BROWSE = [
   { to: "/tools", label: "All Tools" },
   { to: "/calculators", label: "Calculators" },
   { to: "/finance", label: "Finance" },
+  { to: "/business-money", label: "Business & Money" },
   { to: "/converters", label: "Converters" },
   { to: "/images", label: "Images & Design" },
   { to: "/time", label: "Time & Calendars" },
