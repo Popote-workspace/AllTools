@@ -27,24 +27,32 @@ import { Route as UtilitiesRouteImport } from './routes/utilities'
 import { Route as ToolsIndexRouteImport } from './routes/tools.index'
 import { Route as ToolsAcreHectareConverterRouteImport } from './routes/tools.acre-hectare-converter'
 import { Route as ToolsAgeCalculatorRouteImport } from './routes/tools.age-calculator'
+import { Route as ToolsBreakEvenCalculatorRouteImport } from './routes/tools.break-even-calculator'
 import { Route as ToolsCarImportDutyCalculatorRouteImport } from './routes/tools.car-import-duty-calculator'
+import { Route as ToolsCommissionCalculatorRouteImport } from './routes/tools.commission-calculator'
 import { Route as ToolsCvAtsCheckerRouteImport } from './routes/tools.cv-ats-checker'
 import { Route as ToolsDateDifferenceCalculatorRouteImport } from './routes/tools.date-difference-calculator'
 import { Route as ToolsDeliveryNoteGeneratorRouteImport } from './routes/tools.delivery-note-generator'
 import { Route as ToolsElectionCountdownRouteImport } from './routes/tools.election-countdown'
+import { Route as ToolsHourlyRateCalculatorRouteImport } from './routes/tools.hourly-rate-calculator'
 import { Route as ToolsHouseConstructionCostCalculatorRouteImport } from './routes/tools.house-construction-cost-calculator'
 import { Route as ToolsImageCompressorRouteImport } from './routes/tools.image-compressor'
+import { Route as ToolsInventoryReorderCalculatorRouteImport } from './routes/tools.inventory-reorder-calculator'
 import { Route as ToolsInvoiceGeneratorRouteImport } from './routes/tools.invoice-generator'
 import { Route as ToolsKenyaFuelCostCalculatorRouteImport } from './routes/tools.kenya-fuel-cost-calculator'
 import { Route as ToolsLoanCalculatorRouteImport } from './routes/tools.loan-calculator'
+import { Route as ToolsMarkupCalculatorRouteImport } from './routes/tools.markup-calculator'
+import { Route as ToolsMeetingCostCalculatorRouteImport } from './routes/tools.meeting-cost-calculator'
 import { Route as ToolsPasswordGeneratorRouteImport } from './routes/tools.password-generator'
 import { Route as ToolsPayeCalculatorRouteImport } from './routes/tools.paye-calculator'
 import { Route as ToolsPdfToolsRouteImport } from './routes/tools.pdf-tools'
 import { Route as ToolsPercentageCalculatorRouteImport } from './routes/tools.percentage-calculator'
+import { Route as ToolsProfitMarginCalculatorRouteImport } from './routes/tools.profit-margin-calculator'
 import { Route as ToolsQrCodeGeneratorRouteImport } from './routes/tools.qr-code-generator'
 import { Route as ToolsQuotationGeneratorRouteImport } from './routes/tools.quotation-generator'
 import { Route as ToolsReceiptGeneratorRouteImport } from './routes/tools.receipt-generator'
 import { Route as ToolsSalaryCalculatorRouteImport } from './routes/tools.salary-calculator'
+import { Route as ToolsSalaryProraterRouteImport } from './routes/tools.salary-prorater'
 import { Route as ToolsUnitConverterRouteImport } from './routes/tools.unit-converter'
 import { Route as ToolsWordCounterRouteImport } from './routes/tools.word-counter'
 
@@ -139,10 +147,22 @@ const ToolsAgeCalculatorRoute = ToolsAgeCalculatorRouteImport.update({
   path: '/tools/age-calculator',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ToolsBreakEvenCalculatorRoute =
+  ToolsBreakEvenCalculatorRouteImport.update({
+    id: '/tools/break-even-calculator',
+    path: '/tools/break-even-calculator',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ToolsCarImportDutyCalculatorRoute =
   ToolsCarImportDutyCalculatorRouteImport.update({
     id: '/tools/car-import-duty-calculator',
     path: '/tools/car-import-duty-calculator',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ToolsCommissionCalculatorRoute =
+  ToolsCommissionCalculatorRouteImport.update({
+    id: '/tools/commission-calculator',
+    path: '/tools/commission-calculator',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ToolsCvAtsCheckerRoute = ToolsCvAtsCheckerRouteImport.update({
@@ -167,6 +187,12 @@ const ToolsElectionCountdownRoute = ToolsElectionCountdownRouteImport.update({
   path: '/tools/election-countdown',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ToolsHourlyRateCalculatorRoute =
+  ToolsHourlyRateCalculatorRouteImport.update({
+    id: '/tools/hourly-rate-calculator',
+    path: '/tools/hourly-rate-calculator',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ToolsHouseConstructionCostCalculatorRoute =
   ToolsHouseConstructionCostCalculatorRouteImport.update({
     id: '/tools/house-construction-cost-calculator',
@@ -178,6 +204,12 @@ const ToolsImageCompressorRoute = ToolsImageCompressorRouteImport.update({
   path: '/tools/image-compressor',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ToolsInventoryReorderCalculatorRoute =
+  ToolsInventoryReorderCalculatorRouteImport.update({
+    id: '/tools/inventory-reorder-calculator',
+    path: '/tools/inventory-reorder-calculator',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ToolsInvoiceGeneratorRoute = ToolsInvoiceGeneratorRouteImport.update({
   id: '/tools/invoice-generator',
   path: '/tools/invoice-generator',
@@ -194,6 +226,17 @@ const ToolsLoanCalculatorRoute = ToolsLoanCalculatorRouteImport.update({
   path: '/tools/loan-calculator',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ToolsMarkupCalculatorRoute = ToolsMarkupCalculatorRouteImport.update({
+  id: '/tools/markup-calculator',
+  path: '/tools/markup-calculator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ToolsMeetingCostCalculatorRoute =
+  ToolsMeetingCostCalculatorRouteImport.update({
+    id: '/tools/meeting-cost-calculator',
+    path: '/tools/meeting-cost-calculator',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ToolsPasswordGeneratorRoute = ToolsPasswordGeneratorRouteImport.update({
   id: '/tools/password-generator',
   path: '/tools/password-generator',
@@ -215,6 +258,12 @@ const ToolsPercentageCalculatorRoute =
     path: '/tools/percentage-calculator',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ToolsProfitMarginCalculatorRoute =
+  ToolsProfitMarginCalculatorRouteImport.update({
+    id: '/tools/profit-margin-calculator',
+    path: '/tools/profit-margin-calculator',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ToolsQrCodeGeneratorRoute = ToolsQrCodeGeneratorRouteImport.update({
   id: '/tools/qr-code-generator',
   path: '/tools/qr-code-generator',
@@ -233,6 +282,11 @@ const ToolsReceiptGeneratorRoute = ToolsReceiptGeneratorRouteImport.update({
 const ToolsSalaryCalculatorRoute = ToolsSalaryCalculatorRouteImport.update({
   id: '/tools/salary-calculator',
   path: '/tools/salary-calculator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ToolsSalaryProraterRoute = ToolsSalaryProraterRouteImport.update({
+  id: '/tools/salary-prorater',
+  path: '/tools/salary-prorater',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ToolsUnitConverterRoute = ToolsUnitConverterRouteImport.update({
@@ -264,24 +318,32 @@ export interface FileRoutesByFullPath {
   '/utilities': typeof UtilitiesRoute
   '/tools/acre-hectare-converter': typeof ToolsAcreHectareConverterRoute
   '/tools/age-calculator': typeof ToolsAgeCalculatorRoute
+  '/tools/break-even-calculator': typeof ToolsBreakEvenCalculatorRoute
   '/tools/car-import-duty-calculator': typeof ToolsCarImportDutyCalculatorRoute
+  '/tools/commission-calculator': typeof ToolsCommissionCalculatorRoute
   '/tools/cv-ats-checker': typeof ToolsCvAtsCheckerRoute
   '/tools/date-difference-calculator': typeof ToolsDateDifferenceCalculatorRoute
   '/tools/delivery-note-generator': typeof ToolsDeliveryNoteGeneratorRoute
   '/tools/election-countdown': typeof ToolsElectionCountdownRoute
+  '/tools/hourly-rate-calculator': typeof ToolsHourlyRateCalculatorRoute
   '/tools/house-construction-cost-calculator': typeof ToolsHouseConstructionCostCalculatorRoute
   '/tools/image-compressor': typeof ToolsImageCompressorRoute
+  '/tools/inventory-reorder-calculator': typeof ToolsInventoryReorderCalculatorRoute
   '/tools/invoice-generator': typeof ToolsInvoiceGeneratorRoute
   '/tools/kenya-fuel-cost-calculator': typeof ToolsKenyaFuelCostCalculatorRoute
   '/tools/loan-calculator': typeof ToolsLoanCalculatorRoute
+  '/tools/markup-calculator': typeof ToolsMarkupCalculatorRoute
+  '/tools/meeting-cost-calculator': typeof ToolsMeetingCostCalculatorRoute
   '/tools/password-generator': typeof ToolsPasswordGeneratorRoute
   '/tools/paye-calculator': typeof ToolsPayeCalculatorRoute
   '/tools/pdf-tools': typeof ToolsPdfToolsRoute
   '/tools/percentage-calculator': typeof ToolsPercentageCalculatorRoute
+  '/tools/profit-margin-calculator': typeof ToolsProfitMarginCalculatorRoute
   '/tools/qr-code-generator': typeof ToolsQrCodeGeneratorRoute
   '/tools/quotation-generator': typeof ToolsQuotationGeneratorRoute
   '/tools/receipt-generator': typeof ToolsReceiptGeneratorRoute
   '/tools/salary-calculator': typeof ToolsSalaryCalculatorRoute
+  '/tools/salary-prorater': typeof ToolsSalaryProraterRoute
   '/tools/unit-converter': typeof ToolsUnitConverterRoute
   '/tools/word-counter': typeof ToolsWordCounterRoute
   '/tools/': typeof ToolsIndexRoute
@@ -304,24 +366,32 @@ export interface FileRoutesByTo {
   '/utilities': typeof UtilitiesRoute
   '/tools/acre-hectare-converter': typeof ToolsAcreHectareConverterRoute
   '/tools/age-calculator': typeof ToolsAgeCalculatorRoute
+  '/tools/break-even-calculator': typeof ToolsBreakEvenCalculatorRoute
   '/tools/car-import-duty-calculator': typeof ToolsCarImportDutyCalculatorRoute
+  '/tools/commission-calculator': typeof ToolsCommissionCalculatorRoute
   '/tools/cv-ats-checker': typeof ToolsCvAtsCheckerRoute
   '/tools/date-difference-calculator': typeof ToolsDateDifferenceCalculatorRoute
   '/tools/delivery-note-generator': typeof ToolsDeliveryNoteGeneratorRoute
   '/tools/election-countdown': typeof ToolsElectionCountdownRoute
+  '/tools/hourly-rate-calculator': typeof ToolsHourlyRateCalculatorRoute
   '/tools/house-construction-cost-calculator': typeof ToolsHouseConstructionCostCalculatorRoute
   '/tools/image-compressor': typeof ToolsImageCompressorRoute
+  '/tools/inventory-reorder-calculator': typeof ToolsInventoryReorderCalculatorRoute
   '/tools/invoice-generator': typeof ToolsInvoiceGeneratorRoute
   '/tools/kenya-fuel-cost-calculator': typeof ToolsKenyaFuelCostCalculatorRoute
   '/tools/loan-calculator': typeof ToolsLoanCalculatorRoute
+  '/tools/markup-calculator': typeof ToolsMarkupCalculatorRoute
+  '/tools/meeting-cost-calculator': typeof ToolsMeetingCostCalculatorRoute
   '/tools/password-generator': typeof ToolsPasswordGeneratorRoute
   '/tools/paye-calculator': typeof ToolsPayeCalculatorRoute
   '/tools/pdf-tools': typeof ToolsPdfToolsRoute
   '/tools/percentage-calculator': typeof ToolsPercentageCalculatorRoute
+  '/tools/profit-margin-calculator': typeof ToolsProfitMarginCalculatorRoute
   '/tools/qr-code-generator': typeof ToolsQrCodeGeneratorRoute
   '/tools/quotation-generator': typeof ToolsQuotationGeneratorRoute
   '/tools/receipt-generator': typeof ToolsReceiptGeneratorRoute
   '/tools/salary-calculator': typeof ToolsSalaryCalculatorRoute
+  '/tools/salary-prorater': typeof ToolsSalaryProraterRoute
   '/tools/unit-converter': typeof ToolsUnitConverterRoute
   '/tools/word-counter': typeof ToolsWordCounterRoute
   '/tools': typeof ToolsIndexRoute
@@ -345,24 +415,32 @@ export interface FileRoutesById {
   '/utilities': typeof UtilitiesRoute
   '/tools/acre-hectare-converter': typeof ToolsAcreHectareConverterRoute
   '/tools/age-calculator': typeof ToolsAgeCalculatorRoute
+  '/tools/break-even-calculator': typeof ToolsBreakEvenCalculatorRoute
   '/tools/car-import-duty-calculator': typeof ToolsCarImportDutyCalculatorRoute
+  '/tools/commission-calculator': typeof ToolsCommissionCalculatorRoute
   '/tools/cv-ats-checker': typeof ToolsCvAtsCheckerRoute
   '/tools/date-difference-calculator': typeof ToolsDateDifferenceCalculatorRoute
   '/tools/delivery-note-generator': typeof ToolsDeliveryNoteGeneratorRoute
   '/tools/election-countdown': typeof ToolsElectionCountdownRoute
+  '/tools/hourly-rate-calculator': typeof ToolsHourlyRateCalculatorRoute
   '/tools/house-construction-cost-calculator': typeof ToolsHouseConstructionCostCalculatorRoute
   '/tools/image-compressor': typeof ToolsImageCompressorRoute
+  '/tools/inventory-reorder-calculator': typeof ToolsInventoryReorderCalculatorRoute
   '/tools/invoice-generator': typeof ToolsInvoiceGeneratorRoute
   '/tools/kenya-fuel-cost-calculator': typeof ToolsKenyaFuelCostCalculatorRoute
   '/tools/loan-calculator': typeof ToolsLoanCalculatorRoute
+  '/tools/markup-calculator': typeof ToolsMarkupCalculatorRoute
+  '/tools/meeting-cost-calculator': typeof ToolsMeetingCostCalculatorRoute
   '/tools/password-generator': typeof ToolsPasswordGeneratorRoute
   '/tools/paye-calculator': typeof ToolsPayeCalculatorRoute
   '/tools/pdf-tools': typeof ToolsPdfToolsRoute
   '/tools/percentage-calculator': typeof ToolsPercentageCalculatorRoute
+  '/tools/profit-margin-calculator': typeof ToolsProfitMarginCalculatorRoute
   '/tools/qr-code-generator': typeof ToolsQrCodeGeneratorRoute
   '/tools/quotation-generator': typeof ToolsQuotationGeneratorRoute
   '/tools/receipt-generator': typeof ToolsReceiptGeneratorRoute
   '/tools/salary-calculator': typeof ToolsSalaryCalculatorRoute
+  '/tools/salary-prorater': typeof ToolsSalaryProraterRoute
   '/tools/unit-converter': typeof ToolsUnitConverterRoute
   '/tools/word-counter': typeof ToolsWordCounterRoute
   '/tools/': typeof ToolsIndexRoute
@@ -387,24 +465,32 @@ export interface FileRouteTypes {
     | '/utilities'
     | '/tools/acre-hectare-converter'
     | '/tools/age-calculator'
+    | '/tools/break-even-calculator'
     | '/tools/car-import-duty-calculator'
+    | '/tools/commission-calculator'
     | '/tools/cv-ats-checker'
     | '/tools/date-difference-calculator'
     | '/tools/delivery-note-generator'
     | '/tools/election-countdown'
+    | '/tools/hourly-rate-calculator'
     | '/tools/house-construction-cost-calculator'
     | '/tools/image-compressor'
+    | '/tools/inventory-reorder-calculator'
     | '/tools/invoice-generator'
     | '/tools/kenya-fuel-cost-calculator'
     | '/tools/loan-calculator'
+    | '/tools/markup-calculator'
+    | '/tools/meeting-cost-calculator'
     | '/tools/password-generator'
     | '/tools/paye-calculator'
     | '/tools/pdf-tools'
     | '/tools/percentage-calculator'
+    | '/tools/profit-margin-calculator'
     | '/tools/qr-code-generator'
     | '/tools/quotation-generator'
     | '/tools/receipt-generator'
     | '/tools/salary-calculator'
+    | '/tools/salary-prorater'
     | '/tools/unit-converter'
     | '/tools/word-counter'
     | '/tools/'
@@ -427,24 +513,32 @@ export interface FileRouteTypes {
     | '/utilities'
     | '/tools/acre-hectare-converter'
     | '/tools/age-calculator'
+    | '/tools/break-even-calculator'
     | '/tools/car-import-duty-calculator'
+    | '/tools/commission-calculator'
     | '/tools/cv-ats-checker'
     | '/tools/date-difference-calculator'
     | '/tools/delivery-note-generator'
     | '/tools/election-countdown'
+    | '/tools/hourly-rate-calculator'
     | '/tools/house-construction-cost-calculator'
     | '/tools/image-compressor'
+    | '/tools/inventory-reorder-calculator'
     | '/tools/invoice-generator'
     | '/tools/kenya-fuel-cost-calculator'
     | '/tools/loan-calculator'
+    | '/tools/markup-calculator'
+    | '/tools/meeting-cost-calculator'
     | '/tools/password-generator'
     | '/tools/paye-calculator'
     | '/tools/pdf-tools'
     | '/tools/percentage-calculator'
+    | '/tools/profit-margin-calculator'
     | '/tools/qr-code-generator'
     | '/tools/quotation-generator'
     | '/tools/receipt-generator'
     | '/tools/salary-calculator'
+    | '/tools/salary-prorater'
     | '/tools/unit-converter'
     | '/tools/word-counter'
     | '/tools'
@@ -467,24 +561,32 @@ export interface FileRouteTypes {
     | '/utilities'
     | '/tools/acre-hectare-converter'
     | '/tools/age-calculator'
+    | '/tools/break-even-calculator'
     | '/tools/car-import-duty-calculator'
+    | '/tools/commission-calculator'
     | '/tools/cv-ats-checker'
     | '/tools/date-difference-calculator'
     | '/tools/delivery-note-generator'
     | '/tools/election-countdown'
+    | '/tools/hourly-rate-calculator'
     | '/tools/house-construction-cost-calculator'
     | '/tools/image-compressor'
+    | '/tools/inventory-reorder-calculator'
     | '/tools/invoice-generator'
     | '/tools/kenya-fuel-cost-calculator'
     | '/tools/loan-calculator'
+    | '/tools/markup-calculator'
+    | '/tools/meeting-cost-calculator'
     | '/tools/password-generator'
     | '/tools/paye-calculator'
     | '/tools/pdf-tools'
     | '/tools/percentage-calculator'
+    | '/tools/profit-margin-calculator'
     | '/tools/qr-code-generator'
     | '/tools/quotation-generator'
     | '/tools/receipt-generator'
     | '/tools/salary-calculator'
+    | '/tools/salary-prorater'
     | '/tools/unit-converter'
     | '/tools/word-counter'
     | '/tools/'
@@ -508,24 +610,32 @@ export interface RootRouteChildren {
   UtilitiesRoute: typeof UtilitiesRoute
   ToolsAcreHectareConverterRoute: typeof ToolsAcreHectareConverterRoute
   ToolsAgeCalculatorRoute: typeof ToolsAgeCalculatorRoute
+  ToolsBreakEvenCalculatorRoute: typeof ToolsBreakEvenCalculatorRoute
   ToolsCarImportDutyCalculatorRoute: typeof ToolsCarImportDutyCalculatorRoute
+  ToolsCommissionCalculatorRoute: typeof ToolsCommissionCalculatorRoute
   ToolsCvAtsCheckerRoute: typeof ToolsCvAtsCheckerRoute
   ToolsDateDifferenceCalculatorRoute: typeof ToolsDateDifferenceCalculatorRoute
   ToolsDeliveryNoteGeneratorRoute: typeof ToolsDeliveryNoteGeneratorRoute
   ToolsElectionCountdownRoute: typeof ToolsElectionCountdownRoute
+  ToolsHourlyRateCalculatorRoute: typeof ToolsHourlyRateCalculatorRoute
   ToolsHouseConstructionCostCalculatorRoute: typeof ToolsHouseConstructionCostCalculatorRoute
   ToolsImageCompressorRoute: typeof ToolsImageCompressorRoute
+  ToolsInventoryReorderCalculatorRoute: typeof ToolsInventoryReorderCalculatorRoute
   ToolsInvoiceGeneratorRoute: typeof ToolsInvoiceGeneratorRoute
   ToolsKenyaFuelCostCalculatorRoute: typeof ToolsKenyaFuelCostCalculatorRoute
   ToolsLoanCalculatorRoute: typeof ToolsLoanCalculatorRoute
+  ToolsMarkupCalculatorRoute: typeof ToolsMarkupCalculatorRoute
+  ToolsMeetingCostCalculatorRoute: typeof ToolsMeetingCostCalculatorRoute
   ToolsPasswordGeneratorRoute: typeof ToolsPasswordGeneratorRoute
   ToolsPayeCalculatorRoute: typeof ToolsPayeCalculatorRoute
   ToolsPdfToolsRoute: typeof ToolsPdfToolsRoute
   ToolsPercentageCalculatorRoute: typeof ToolsPercentageCalculatorRoute
+  ToolsProfitMarginCalculatorRoute: typeof ToolsProfitMarginCalculatorRoute
   ToolsQrCodeGeneratorRoute: typeof ToolsQrCodeGeneratorRoute
   ToolsQuotationGeneratorRoute: typeof ToolsQuotationGeneratorRoute
   ToolsReceiptGeneratorRoute: typeof ToolsReceiptGeneratorRoute
   ToolsSalaryCalculatorRoute: typeof ToolsSalaryCalculatorRoute
+  ToolsSalaryProraterRoute: typeof ToolsSalaryProraterRoute
   ToolsUnitConverterRoute: typeof ToolsUnitConverterRoute
   ToolsWordCounterRoute: typeof ToolsWordCounterRoute
   ToolsIndexRoute: typeof ToolsIndexRoute
@@ -659,11 +769,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ToolsAgeCalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tools/break-even-calculator': {
+      id: '/tools/break-even-calculator'
+      path: '/tools/break-even-calculator'
+      fullPath: '/tools/break-even-calculator'
+      preLoaderRoute: typeof ToolsBreakEvenCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tools/car-import-duty-calculator': {
       id: '/tools/car-import-duty-calculator'
       path: '/tools/car-import-duty-calculator'
       fullPath: '/tools/car-import-duty-calculator'
       preLoaderRoute: typeof ToolsCarImportDutyCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools/commission-calculator': {
+      id: '/tools/commission-calculator'
+      path: '/tools/commission-calculator'
+      fullPath: '/tools/commission-calculator'
+      preLoaderRoute: typeof ToolsCommissionCalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tools/cv-ats-checker': {
@@ -694,6 +818,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ToolsElectionCountdownRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tools/hourly-rate-calculator': {
+      id: '/tools/hourly-rate-calculator'
+      path: '/tools/hourly-rate-calculator'
+      fullPath: '/tools/hourly-rate-calculator'
+      preLoaderRoute: typeof ToolsHourlyRateCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tools/house-construction-cost-calculator': {
       id: '/tools/house-construction-cost-calculator'
       path: '/tools/house-construction-cost-calculator'
@@ -706,6 +837,13 @@ declare module '@tanstack/react-router' {
       path: '/tools/image-compressor'
       fullPath: '/tools/image-compressor'
       preLoaderRoute: typeof ToolsImageCompressorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools/inventory-reorder-calculator': {
+      id: '/tools/inventory-reorder-calculator'
+      path: '/tools/inventory-reorder-calculator'
+      fullPath: '/tools/inventory-reorder-calculator'
+      preLoaderRoute: typeof ToolsInventoryReorderCalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tools/invoice-generator': {
@@ -727,6 +865,20 @@ declare module '@tanstack/react-router' {
       path: '/tools/loan-calculator'
       fullPath: '/tools/loan-calculator'
       preLoaderRoute: typeof ToolsLoanCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools/markup-calculator': {
+      id: '/tools/markup-calculator'
+      path: '/tools/markup-calculator'
+      fullPath: '/tools/markup-calculator'
+      preLoaderRoute: typeof ToolsMarkupCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools/meeting-cost-calculator': {
+      id: '/tools/meeting-cost-calculator'
+      path: '/tools/meeting-cost-calculator'
+      fullPath: '/tools/meeting-cost-calculator'
+      preLoaderRoute: typeof ToolsMeetingCostCalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tools/password-generator': {
@@ -757,6 +909,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ToolsPercentageCalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tools/profit-margin-calculator': {
+      id: '/tools/profit-margin-calculator'
+      path: '/tools/profit-margin-calculator'
+      fullPath: '/tools/profit-margin-calculator'
+      preLoaderRoute: typeof ToolsProfitMarginCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tools/qr-code-generator': {
       id: '/tools/qr-code-generator'
       path: '/tools/qr-code-generator'
@@ -783,6 +942,13 @@ declare module '@tanstack/react-router' {
       path: '/tools/salary-calculator'
       fullPath: '/tools/salary-calculator'
       preLoaderRoute: typeof ToolsSalaryCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools/salary-prorater': {
+      id: '/tools/salary-prorater'
+      path: '/tools/salary-prorater'
+      fullPath: '/tools/salary-prorater'
+      preLoaderRoute: typeof ToolsSalaryProraterRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tools/unit-converter': {
@@ -820,25 +986,33 @@ const rootRouteChildren: RootRouteChildren = {
   UtilitiesRoute: UtilitiesRoute,
   ToolsAcreHectareConverterRoute: ToolsAcreHectareConverterRoute,
   ToolsAgeCalculatorRoute: ToolsAgeCalculatorRoute,
+  ToolsBreakEvenCalculatorRoute: ToolsBreakEvenCalculatorRoute,
   ToolsCarImportDutyCalculatorRoute: ToolsCarImportDutyCalculatorRoute,
+  ToolsCommissionCalculatorRoute: ToolsCommissionCalculatorRoute,
   ToolsCvAtsCheckerRoute: ToolsCvAtsCheckerRoute,
   ToolsDateDifferenceCalculatorRoute: ToolsDateDifferenceCalculatorRoute,
   ToolsDeliveryNoteGeneratorRoute: ToolsDeliveryNoteGeneratorRoute,
   ToolsElectionCountdownRoute: ToolsElectionCountdownRoute,
+  ToolsHourlyRateCalculatorRoute: ToolsHourlyRateCalculatorRoute,
   ToolsHouseConstructionCostCalculatorRoute:
     ToolsHouseConstructionCostCalculatorRoute,
   ToolsImageCompressorRoute: ToolsImageCompressorRoute,
+  ToolsInventoryReorderCalculatorRoute: ToolsInventoryReorderCalculatorRoute,
   ToolsInvoiceGeneratorRoute: ToolsInvoiceGeneratorRoute,
   ToolsKenyaFuelCostCalculatorRoute: ToolsKenyaFuelCostCalculatorRoute,
   ToolsLoanCalculatorRoute: ToolsLoanCalculatorRoute,
+  ToolsMarkupCalculatorRoute: ToolsMarkupCalculatorRoute,
+  ToolsMeetingCostCalculatorRoute: ToolsMeetingCostCalculatorRoute,
   ToolsPasswordGeneratorRoute: ToolsPasswordGeneratorRoute,
   ToolsPayeCalculatorRoute: ToolsPayeCalculatorRoute,
   ToolsPdfToolsRoute: ToolsPdfToolsRoute,
   ToolsPercentageCalculatorRoute: ToolsPercentageCalculatorRoute,
+  ToolsProfitMarginCalculatorRoute: ToolsProfitMarginCalculatorRoute,
   ToolsQrCodeGeneratorRoute: ToolsQrCodeGeneratorRoute,
   ToolsQuotationGeneratorRoute: ToolsQuotationGeneratorRoute,
   ToolsReceiptGeneratorRoute: ToolsReceiptGeneratorRoute,
   ToolsSalaryCalculatorRoute: ToolsSalaryCalculatorRoute,
+  ToolsSalaryProraterRoute: ToolsSalaryProraterRoute,
   ToolsUnitConverterRoute: ToolsUnitConverterRoute,
   ToolsWordCounterRoute: ToolsWordCounterRoute,
   ToolsIndexRoute: ToolsIndexRoute,
