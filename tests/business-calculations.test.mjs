@@ -14,6 +14,8 @@ import {
   markupFromSellingPrice,
   priceForTargetMargin,
 } from "../src/lib/business-calculations.ts";
+import { findOverlappingShifts, generateBusinessNameIdeas } from "../src/lib/business-productivity.ts";
+import { serializeCsv } from "../src/lib/csv.ts";
 
 test("document totals apply discount before tax and round each amount to cents", () => {
   assert.deepEqual(
@@ -157,4 +159,29 @@ test("meeting cost includes participant time, extra costs and annual frequency",
     }),
     { costPerMeeting: 320, costPerParticipant: 80, annualCost: 32000 },
   );
+});
+
+test("business name ideas use supplied keywords and regenerate distinct variations", () => {
+  const first = generateBusinessNameIdeas("green, field", "agriculture", "professional", 0);
+  const second = generateBusinessNameIdeas("green, field", "agriculture", "professional", 1);
+  assert.equal(first.length, 6);
+  assert.equal(new Set(first).size, first.length);
+  assert.notDeepEqual(first, second);
+  assert.ok(first.some((name) => /Green|Field|Agriculture/.test(name)));
+  assert.deepEqual(generateBusinessNameIdeas("", "", "modern"), []);
+});
+
+test("shift overlap checks include overnight and week-boundary shifts but ignore other employees", () => {
+  const overlaps = findOverlappingShifts([
+    { id: "night", employeeId: "a", day: 0, start: "22:00", end: "06:00" },
+    { id: "early", employeeId: "a", day: 1, start: "05:00", end: "09:00" },
+    { id: "sunday-night", employeeId: "b", day: 6, start: "23:00", end: "02:00" },
+    { id: "monday", employeeId: "b", day: 0, start: "01:00", end: "04:00" },
+    { id: "unrelated", employeeId: "c", day: 1, start: "05:00", end: "09:00" },
+  ]);
+  assert.deepEqual(new Set(overlaps), new Set(["night", "early", "sunday-night", "monday"]));
+});
+
+test("CSV export quotes fields and neutralizes spreadsheet formulas", () => {
+  assert.equal(serializeCsv([["Name", "Value"], ["=SUM(1,1)", "A, B"]]), '\uFEFF"Name","Value"\r\n"\'=SUM(1,1)","A, B"');
 });
