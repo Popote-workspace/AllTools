@@ -4,7 +4,7 @@ import { z } from "zod";
 import { Button, Card, CopyButton, Field, Notice, Select, TextInput } from "@/components/kit";
 import { ToolPage } from "@/components/ToolPage";
 import { getTool, type ToolSlug } from "@/data/tools";
-import { findOverlappingShifts, generateBusinessNameIdeas, type BusinessNameStyle, type ShiftSlot } from "@/lib/business-productivity";
+import { findOverlappingShifts, generateBusinessNameIdeas, type BusinessNameStyle } from "@/lib/business-productivity";
 import { downloadCsvFile } from "@/lib/csv";
 import { readLocalData, writeLocalData } from "@/lib/local-storage";
 import { parseNumber } from "@/lib/format";
@@ -178,6 +178,7 @@ function ShiftScheduler() {
   const [selectedEmployee, setSelectedEmployee] = useState("");
   const [day, setDay] = useState("1");
   const [shiftLabel, setShiftLabel] = useState("Day shift");
+  const [customShiftName, setCustomShiftName] = useState("");
   const [start, setStart] = useState("09:00");
   const [end, setEnd] = useState("17:00");
   const [error, setError] = useState<string | null>(null);
@@ -192,13 +193,6 @@ function ShiftScheduler() {
   }, []);
 
   const overlapIds = useMemo(() => new Set(findOverlappingShifts(shifts)), [shifts]);
-  const roster: ShiftSlot[] = shifts.map((shift) => ({
-    id: shift.id,
-    employeeId: shift.employeeId,
-    day: shift.day,
-    start: shift.start,
-    end: shift.end,
-  }));
 
   function saveRoster(nextEmployees: Employee[], nextShifts: Shift[]) {
     setEmployees(nextEmployees);
@@ -227,11 +221,12 @@ function ShiftScheduler() {
 
   function addShift() {
     const selected = employees.find((employee) => employee.id === selectedEmployee);
+    const effectiveLabel = shiftLabel === "Custom shift" ? customShiftName.trim() : shiftLabel.trim();
     if (!selected) {
       setError("Add and select an employee before assigning a shift.");
       return;
     }
-    if (!shiftLabel.trim() || shiftLabel.trim().length > 60 || start === end) {
+    if (!effectiveLabel || effectiveLabel.length > 60 || start === end) {
       setError("Enter a shift name and different start and end times. Overnight shifts are supported.");
       return;
     }
@@ -239,7 +234,7 @@ function ShiftScheduler() {
       setError("The weekly roster has reached its shift limit.");
       return;
     }
-    const shift: Shift = { id: makeId("shift"), employeeId: selected.id, day: Number(day), label: shiftLabel.trim(), start, end };
+    const shift: Shift = { id: makeId("shift"), employeeId: selected.id, day: Number(day), label: effectiveLabel, start, end };
     saveRoster(employees, [...shifts, shift]);
     setError(null);
   }
@@ -297,7 +292,7 @@ function ShiftScheduler() {
           <Field label="Start time" htmlFor="shift-start"><TextInput id="shift-start" type="time" value={start} onChange={(event) => setStart(event.target.value)} /></Field>
           <Field label="End time" htmlFor="shift-end"><TextInput id="shift-end" type="time" value={end} onChange={(event) => setEnd(event.target.value)} /></Field>
         </div>
-        {shiftLabel === "Custom shift" ? <Field label="Custom shift name" htmlFor="custom-shift-name"><TextInput id="custom-shift-name" value={shiftLabel === "Custom shift" ? "" : shiftLabel} onChange={(event) => setShiftLabel(event.target.value.slice(0, 60))} maxLength={60} placeholder="e.g. Stock count" /></Field> : null}
+        {shiftLabel === "Custom shift" ? <Field label="Custom shift name" htmlFor="custom-shift-name"><TextInput id="custom-shift-name" value={customShiftName} onChange={(event) => setCustomShiftName(event.target.value.slice(0, 60))} maxLength={60} placeholder="e.g. Stock count" /></Field> : null}
         {error ? <p role="alert" className="text-sm font-medium text-destructive">{error}</p> : null}
         <Button onClick={addShift} disabled={employees.length === 0}><Plus className="size-4" aria-hidden /> Add shift</Button>
       </Card>

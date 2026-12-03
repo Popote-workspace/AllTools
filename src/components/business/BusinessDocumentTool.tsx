@@ -1,5 +1,4 @@
 import { useMemo, useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
 import { Download, Plus, Printer, Trash2 } from "lucide-react";
 import { Button, Card, Field, Notice, Select, TextArea, TextInput } from "@/components/kit";
 import { ToolPage } from "@/components/ToolPage";
@@ -152,6 +151,9 @@ function formatDate(value: string): string {
 function validationMessage(kind: BusinessDocumentKind, form: DocumentForm): string | null {
   if (!form.businessName.trim()) return "Add your business or sender name.";
   if (!form.customerName.trim()) return "Add the customer or recipient name.";
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (form.businessEmail.trim() && !emailPattern.test(form.businessEmail.trim())) return "Enter a valid business email address.";
+  if (form.customerEmail.trim() && !emailPattern.test(form.customerEmail.trim())) return "Enter a valid customer email address.";
   if (!form.number.trim()) return `Add a ${CONFIG[kind].title.toLowerCase()} number.`;
   if (kind === "invoice" && !form.issueDate) return "Choose the invoice date.";
   if (kind === "quotation" && !form.issueDate) return "Choose the quotation issue date.";
@@ -283,6 +285,7 @@ export function BusinessDocumentTool({ kind }: { kind: BusinessDocumentKind }) {
       notes.push("Template only: this receipt records details entered by the user and does not verify a payment.");
     }
     if (kind === "delivery" && form.deliveryAddress.trim()) notes.push(`Delivery address: ${form.deliveryAddress.trim()}`);
+    if (kind === "delivery" && form.receivedBy.trim()) notes.push(`Received by: ${form.receivedBy.trim()}`);
 
     return {
       title: config.title,
@@ -482,34 +485,34 @@ export function BusinessDocumentTool({ kind }: { kind: BusinessDocumentKind }) {
               <div className="mt-4 space-y-3">
                 {form.items.map((item, index) => (
                   <div key={item.id} className="grid gap-3 rounded-lg border border-border p-3 sm:grid-cols-12">
-                    <Field label={`Item ${index + 1} description`} htmlFor={`item-${item.id}-description`}>
+                    <div className={kind === "delivery" ? "sm:col-span-6" : "sm:col-span-5"}><Field label={`Item ${index + 1} description`} htmlFor={`item-${item.id}-description`}>
                       <TextInput id={`item-${item.id}-description`} value={item.description} onChange={(event) => updateItem(item.id, "description", event.target.value)} maxLength={160} />
-                    </Field>
+                    </Field></div>
                     {kind === "delivery" ? (
                       <>
-                        <Field label="Qty ordered" htmlFor={`item-${item.id}-ordered`}>
+                        <div className="sm:col-span-2"><Field label="Qty ordered" htmlFor={`item-${item.id}-ordered`}>
                           <TextInput id={`item-${item.id}-ordered`} type="number" min="0" step="any" inputMode="decimal" value={item.quantityOrdered} onChange={(event) => updateItem(item.id, "quantityOrdered", event.target.value)} />
-                        </Field>
-                        <Field label="Qty delivered" htmlFor={`item-${item.id}-delivered`}>
+                        </Field></div>
+                        <div className="sm:col-span-2"><Field label="Qty delivered" htmlFor={`item-${item.id}-delivered`}>
                           <TextInput id={`item-${item.id}-delivered`} type="number" min="0" step="any" inputMode="decimal" value={item.quantityDelivered} onChange={(event) => updateItem(item.id, "quantityDelivered", event.target.value)} />
-                        </Field>
+                        </Field></div>
                       </>
                     ) : (
                       <>
-                        <Field label="Quantity" htmlFor={`item-${item.id}-quantity`}>
+                        <div className="sm:col-span-2"><Field label="Quantity" htmlFor={`item-${item.id}-quantity`}>
                           <TextInput id={`item-${item.id}-quantity`} type="number" min="0" step="any" inputMode="decimal" value={item.quantity} onChange={(event) => updateItem(item.id, "quantity", event.target.value)} />
-                        </Field>
-                        <Field label={`Unit price (${currency || "currency"})`} htmlFor={`item-${item.id}-price`}>
+                        </Field></div>
+                        <div className="sm:col-span-2"><Field label={`Unit price (${currency || "currency"})`} htmlFor={`item-${item.id}-price`}>
                           <TextInput id={`item-${item.id}-price`} type="number" min="0" step="0.01" inputMode="decimal" value={item.unitPrice} onChange={(event) => updateItem(item.id, "unitPrice", event.target.value)} />
-                        </Field>
-                        <p className="text-sm text-muted-foreground sm:self-end sm:pb-3">
+                        </Field></div>
+                        <p className="text-sm text-muted-foreground sm:col-span-2 sm:self-end sm:pb-3">
                           Line total: {item.quantity && item.unitPrice && safeAmount(item.quantity) !== null && safeAmount(item.unitPrice) !== null
                             ? formatBusinessMoney(calculateDocumentTotals([{ quantity: safeAmount(item.quantity) ?? 0, unitPrice: safeAmount(item.unitPrice) ?? 0 }], 0, 0)?.subtotal ?? 0, currency)
                             : "—"}
                         </p>
                       </>
                     )}
-                    <div className="sm:col-span-1 sm:self-end">
+                    <div className={kind === "delivery" ? "sm:col-span-2 sm:self-end" : "sm:col-span-1 sm:self-end"}>
                       <Button variant="ghost" onClick={() => update("items", form.items.filter((line) => line.id !== item.id))} aria-label={`Remove item ${index + 1}`}>
                         <Trash2 className="size-4" aria-hidden />
                       </Button>

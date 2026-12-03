@@ -195,7 +195,8 @@ export function BusinessCalculatorTool({ kind }: { kind: CalculatorKind }) {
     const fixed = get("fixed");
     const variable = get("variable");
     const selling = get("selling");
-    const target = values.target?.trim() ? get("target") : undefined;
+    const targetValue = values.target?.trim() ? get("target") : undefined;
+    const target = targetValue === null ? Number.NaN : targetValue;
     const result = fixed !== null && variable !== null && selling !== null
       ? calculateBreakEven(fixed, variable, selling, target)
       : null;
