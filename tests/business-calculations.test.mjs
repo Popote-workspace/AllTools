@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import test from "node:test";
 
 import {
@@ -16,6 +18,7 @@ import {
 } from "../src/lib/business-calculations.ts";
 import { findOverlappingShifts, generateBusinessNameIdeas } from "../src/lib/business-productivity.ts";
 import { serializeCsv } from "../src/lib/csv.ts";
+import { CATEGORIES, searchTools, TOOLS, toolsByCategory } from "../src/data/tools.ts";
 
 test("document totals apply discount before tax and round each amount to cents", () => {
   assert.deepEqual(
@@ -184,4 +187,25 @@ test("shift overlap checks include overnight and week-boundary shifts but ignore
 
 test("CSV export quotes fields and neutralizes spreadsheet formulas", () => {
   assert.equal(serializeCsv([["Name", "Value"], ["=SUM(1,1)", "A, B"]]), '\uFEFF"Name","Value"\r\n"\'=SUM(1,1)","A, B"');
+});
+
+test("business category includes 15 unique tools with pages and preserves the existing 18 entries", () => {
+  const preserved = [
+    "acre-hectare-converter", "percentage-calculator", "age-calculator", "loan-calculator", "paye-calculator",
+    "salary-calculator", "house-construction-cost-calculator", "car-import-duty-calculator", "cv-ats-checker",
+    "election-countdown", "unit-converter", "word-counter", "pdf-tools", "kenya-fuel-cost-calculator",
+    "date-difference-calculator", "qr-code-generator", "password-generator", "image-compressor",
+  ];
+  assert.equal(TOOLS.length, 33);
+  assert.equal(CATEGORIES.some((category) => category.id === "business-money" && category.to === "/business-money"), true);
+  assert.equal(toolsByCategory("business-money").length, 15);
+  assert.equal(new Set(TOOLS.map((tool) => tool.slug)).size, TOOLS.length);
+  assert.equal(new Set(TOOLS.map((tool) => tool.to)).size, TOOLS.length);
+  for (const slug of preserved) assert.equal(TOOLS.some((tool) => tool.slug === slug), true, `${slug} remains registered`);
+  for (const tool of TOOLS) {
+    const route = fileURLToPath(new URL(`../src/routes/tools.${tool.slug}.tsx`, import.meta.url));
+    assert.equal(existsSync(route), true, `${tool.to} has a route file`);
+  }
+  assert.equal(existsSync(fileURLToPath(new URL("../src/routes/business-money.tsx", import.meta.url))), true);
+  assert.equal(searchTools("business money").length, 15);
 });

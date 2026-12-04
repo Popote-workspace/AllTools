@@ -28,6 +28,8 @@ import { Route as ToolsIndexRouteImport } from './routes/tools.index'
 import { Route as ToolsAcreHectareConverterRouteImport } from './routes/tools.acre-hectare-converter'
 import { Route as ToolsAgeCalculatorRouteImport } from './routes/tools.age-calculator'
 import { Route as ToolsBreakEvenCalculatorRouteImport } from './routes/tools.break-even-calculator'
+import { Route as ToolsBusinessExpenseTrackerRouteImport } from './routes/tools.business-expense-tracker'
+import { Route as ToolsBusinessNameGeneratorRouteImport } from './routes/tools.business-name-generator'
 import { Route as ToolsCarImportDutyCalculatorRouteImport } from './routes/tools.car-import-duty-calculator'
 import { Route as ToolsCommissionCalculatorRouteImport } from './routes/tools.commission-calculator'
 import { Route as ToolsCvAtsCheckerRouteImport } from './routes/tools.cv-ats-checker'
@@ -53,6 +55,7 @@ import { Route as ToolsQuotationGeneratorRouteImport } from './routes/tools.quot
 import { Route as ToolsReceiptGeneratorRouteImport } from './routes/tools.receipt-generator'
 import { Route as ToolsSalaryCalculatorRouteImport } from './routes/tools.salary-calculator'
 import { Route as ToolsSalaryProraterRouteImport } from './routes/tools.salary-prorater'
+import { Route as ToolsStaffShiftSchedulerRouteImport } from './routes/tools.staff-shift-scheduler'
 import { Route as ToolsUnitConverterRouteImport } from './routes/tools.unit-converter'
 import { Route as ToolsWordCounterRouteImport } from './routes/tools.word-counter'
 
@@ -151,6 +154,18 @@ const ToolsBreakEvenCalculatorRoute =
   ToolsBreakEvenCalculatorRouteImport.update({
     id: '/tools/break-even-calculator',
     path: '/tools/break-even-calculator',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ToolsBusinessExpenseTrackerRoute =
+  ToolsBusinessExpenseTrackerRouteImport.update({
+    id: '/tools/business-expense-tracker',
+    path: '/tools/business-expense-tracker',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ToolsBusinessNameGeneratorRoute =
+  ToolsBusinessNameGeneratorRouteImport.update({
+    id: '/tools/business-name-generator',
+    path: '/tools/business-name-generator',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ToolsCarImportDutyCalculatorRoute =
@@ -289,6 +304,12 @@ const ToolsSalaryProraterRoute = ToolsSalaryProraterRouteImport.update({
   path: '/tools/salary-prorater',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ToolsStaffShiftSchedulerRoute =
+  ToolsStaffShiftSchedulerRouteImport.update({
+    id: '/tools/staff-shift-scheduler',
+    path: '/tools/staff-shift-scheduler',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ToolsUnitConverterRoute = ToolsUnitConverterRouteImport.update({
   id: '/tools/unit-converter',
   path: '/tools/unit-converter',
@@ -319,6 +340,8 @@ export interface FileRoutesByFullPath {
   '/tools/acre-hectare-converter': typeof ToolsAcreHectareConverterRoute
   '/tools/age-calculator': typeof ToolsAgeCalculatorRoute
   '/tools/break-even-calculator': typeof ToolsBreakEvenCalculatorRoute
+  '/tools/business-expense-tracker': typeof ToolsBusinessExpenseTrackerRoute
+  '/tools/business-name-generator': typeof ToolsBusinessNameGeneratorRoute
   '/tools/car-import-duty-calculator': typeof ToolsCarImportDutyCalculatorRoute
   '/tools/commission-calculator': typeof ToolsCommissionCalculatorRoute
   '/tools/cv-ats-checker': typeof ToolsCvAtsCheckerRoute
@@ -344,6 +367,7 @@ export interface FileRoutesByFullPath {
   '/tools/receipt-generator': typeof ToolsReceiptGeneratorRoute
   '/tools/salary-calculator': typeof ToolsSalaryCalculatorRoute
   '/tools/salary-prorater': typeof ToolsSalaryProraterRoute
+  '/tools/staff-shift-scheduler': typeof ToolsStaffShiftSchedulerRoute
   '/tools/unit-converter': typeof ToolsUnitConverterRoute
   '/tools/word-counter': typeof ToolsWordCounterRoute
   '/tools/': typeof ToolsIndexRoute
@@ -367,6 +391,8 @@ export interface FileRoutesByTo {
   '/tools/acre-hectare-converter': typeof ToolsAcreHectareConverterRoute
   '/tools/age-calculator': typeof ToolsAgeCalculatorRoute
   '/tools/break-even-calculator': typeof ToolsBreakEvenCalculatorRoute
+  '/tools/business-expense-tracker': typeof ToolsBusinessExpenseTrackerRoute
+  '/tools/business-name-generator': typeof ToolsBusinessNameGeneratorRoute
   '/tools/car-import-duty-calculator': typeof ToolsCarImportDutyCalculatorRoute
   '/tools/commission-calculator': typeof ToolsCommissionCalculatorRoute
   '/tools/cv-ats-checker': typeof ToolsCvAtsCheckerRoute
@@ -392,6 +418,7 @@ export interface FileRoutesByTo {
   '/tools/receipt-generator': typeof ToolsReceiptGeneratorRoute
   '/tools/salary-calculator': typeof ToolsSalaryCalculatorRoute
   '/tools/salary-prorater': typeof ToolsSalaryProraterRoute
+  '/tools/staff-shift-scheduler': typeof ToolsStaffShiftSchedulerRoute
   '/tools/unit-converter': typeof ToolsUnitConverterRoute
   '/tools/word-counter': typeof ToolsWordCounterRoute
   '/tools': typeof ToolsIndexRoute
@@ -416,6 +443,8 @@ export interface FileRoutesById {
   '/tools/acre-hectare-converter': typeof ToolsAcreHectareConverterRoute
   '/tools/age-calculator': typeof ToolsAgeCalculatorRoute
   '/tools/break-even-calculator': typeof ToolsBreakEvenCalculatorRoute
+  '/tools/business-expense-tracker': typeof ToolsBusinessExpenseTrackerRoute
+  '/tools/business-name-generator': typeof ToolsBusinessNameGeneratorRoute
   '/tools/car-import-duty-calculator': typeof ToolsCarImportDutyCalculatorRoute
   '/tools/commission-calculator': typeof ToolsCommissionCalculatorRoute
   '/tools/cv-ats-checker': typeof ToolsCvAtsCheckerRoute
@@ -441,6 +470,7 @@ export interface FileRoutesById {
   '/tools/receipt-generator': typeof ToolsReceiptGeneratorRoute
   '/tools/salary-calculator': typeof ToolsSalaryCalculatorRoute
   '/tools/salary-prorater': typeof ToolsSalaryProraterRoute
+  '/tools/staff-shift-scheduler': typeof ToolsStaffShiftSchedulerRoute
   '/tools/unit-converter': typeof ToolsUnitConverterRoute
   '/tools/word-counter': typeof ToolsWordCounterRoute
   '/tools/': typeof ToolsIndexRoute
@@ -466,6 +496,8 @@ export interface FileRouteTypes {
     | '/tools/acre-hectare-converter'
     | '/tools/age-calculator'
     | '/tools/break-even-calculator'
+    | '/tools/business-expense-tracker'
+    | '/tools/business-name-generator'
     | '/tools/car-import-duty-calculator'
     | '/tools/commission-calculator'
     | '/tools/cv-ats-checker'
@@ -491,6 +523,7 @@ export interface FileRouteTypes {
     | '/tools/receipt-generator'
     | '/tools/salary-calculator'
     | '/tools/salary-prorater'
+    | '/tools/staff-shift-scheduler'
     | '/tools/unit-converter'
     | '/tools/word-counter'
     | '/tools/'
@@ -514,6 +547,8 @@ export interface FileRouteTypes {
     | '/tools/acre-hectare-converter'
     | '/tools/age-calculator'
     | '/tools/break-even-calculator'
+    | '/tools/business-expense-tracker'
+    | '/tools/business-name-generator'
     | '/tools/car-import-duty-calculator'
     | '/tools/commission-calculator'
     | '/tools/cv-ats-checker'
@@ -539,6 +574,7 @@ export interface FileRouteTypes {
     | '/tools/receipt-generator'
     | '/tools/salary-calculator'
     | '/tools/salary-prorater'
+    | '/tools/staff-shift-scheduler'
     | '/tools/unit-converter'
     | '/tools/word-counter'
     | '/tools'
@@ -562,6 +598,8 @@ export interface FileRouteTypes {
     | '/tools/acre-hectare-converter'
     | '/tools/age-calculator'
     | '/tools/break-even-calculator'
+    | '/tools/business-expense-tracker'
+    | '/tools/business-name-generator'
     | '/tools/car-import-duty-calculator'
     | '/tools/commission-calculator'
     | '/tools/cv-ats-checker'
@@ -587,6 +625,7 @@ export interface FileRouteTypes {
     | '/tools/receipt-generator'
     | '/tools/salary-calculator'
     | '/tools/salary-prorater'
+    | '/tools/staff-shift-scheduler'
     | '/tools/unit-converter'
     | '/tools/word-counter'
     | '/tools/'
@@ -611,6 +650,8 @@ export interface RootRouteChildren {
   ToolsAcreHectareConverterRoute: typeof ToolsAcreHectareConverterRoute
   ToolsAgeCalculatorRoute: typeof ToolsAgeCalculatorRoute
   ToolsBreakEvenCalculatorRoute: typeof ToolsBreakEvenCalculatorRoute
+  ToolsBusinessExpenseTrackerRoute: typeof ToolsBusinessExpenseTrackerRoute
+  ToolsBusinessNameGeneratorRoute: typeof ToolsBusinessNameGeneratorRoute
   ToolsCarImportDutyCalculatorRoute: typeof ToolsCarImportDutyCalculatorRoute
   ToolsCommissionCalculatorRoute: typeof ToolsCommissionCalculatorRoute
   ToolsCvAtsCheckerRoute: typeof ToolsCvAtsCheckerRoute
@@ -636,6 +677,7 @@ export interface RootRouteChildren {
   ToolsReceiptGeneratorRoute: typeof ToolsReceiptGeneratorRoute
   ToolsSalaryCalculatorRoute: typeof ToolsSalaryCalculatorRoute
   ToolsSalaryProraterRoute: typeof ToolsSalaryProraterRoute
+  ToolsStaffShiftSchedulerRoute: typeof ToolsStaffShiftSchedulerRoute
   ToolsUnitConverterRoute: typeof ToolsUnitConverterRoute
   ToolsWordCounterRoute: typeof ToolsWordCounterRoute
   ToolsIndexRoute: typeof ToolsIndexRoute
@@ -774,6 +816,20 @@ declare module '@tanstack/react-router' {
       path: '/tools/break-even-calculator'
       fullPath: '/tools/break-even-calculator'
       preLoaderRoute: typeof ToolsBreakEvenCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools/business-expense-tracker': {
+      id: '/tools/business-expense-tracker'
+      path: '/tools/business-expense-tracker'
+      fullPath: '/tools/business-expense-tracker'
+      preLoaderRoute: typeof ToolsBusinessExpenseTrackerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools/business-name-generator': {
+      id: '/tools/business-name-generator'
+      path: '/tools/business-name-generator'
+      fullPath: '/tools/business-name-generator'
+      preLoaderRoute: typeof ToolsBusinessNameGeneratorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tools/car-import-duty-calculator': {
@@ -951,6 +1007,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ToolsSalaryProraterRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tools/staff-shift-scheduler': {
+      id: '/tools/staff-shift-scheduler'
+      path: '/tools/staff-shift-scheduler'
+      fullPath: '/tools/staff-shift-scheduler'
+      preLoaderRoute: typeof ToolsStaffShiftSchedulerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tools/unit-converter': {
       id: '/tools/unit-converter'
       path: '/tools/unit-converter'
@@ -987,6 +1050,8 @@ const rootRouteChildren: RootRouteChildren = {
   ToolsAcreHectareConverterRoute: ToolsAcreHectareConverterRoute,
   ToolsAgeCalculatorRoute: ToolsAgeCalculatorRoute,
   ToolsBreakEvenCalculatorRoute: ToolsBreakEvenCalculatorRoute,
+  ToolsBusinessExpenseTrackerRoute: ToolsBusinessExpenseTrackerRoute,
+  ToolsBusinessNameGeneratorRoute: ToolsBusinessNameGeneratorRoute,
   ToolsCarImportDutyCalculatorRoute: ToolsCarImportDutyCalculatorRoute,
   ToolsCommissionCalculatorRoute: ToolsCommissionCalculatorRoute,
   ToolsCvAtsCheckerRoute: ToolsCvAtsCheckerRoute,
@@ -1013,6 +1078,7 @@ const rootRouteChildren: RootRouteChildren = {
   ToolsReceiptGeneratorRoute: ToolsReceiptGeneratorRoute,
   ToolsSalaryCalculatorRoute: ToolsSalaryCalculatorRoute,
   ToolsSalaryProraterRoute: ToolsSalaryProraterRoute,
+  ToolsStaffShiftSchedulerRoute: ToolsStaffShiftSchedulerRoute,
   ToolsUnitConverterRoute: ToolsUnitConverterRoute,
   ToolsWordCounterRoute: ToolsWordCounterRoute,
   ToolsIndexRoute: ToolsIndexRoute,

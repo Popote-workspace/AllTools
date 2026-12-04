@@ -30,6 +30,47 @@ type CalculatorKind =
 
 type SaleEntry = { id: string; amount: string };
 
+type CalculatorValues = {
+  [key: string]: string | undefined;
+  mode?: string;
+  cost?: string;
+  selling?: string;
+  margin?: string;
+  markup?: string;
+  quantity?: string;
+  currency?: string;
+  fixed?: string;
+  variable?: string;
+  target?: string;
+  income?: string;
+  period?: string;
+  hours?: string;
+  weeks?: string;
+  billable?: string;
+  expenses?: string;
+  tax?: string;
+  buffer?: string;
+  hoursPerDay?: string;
+  rate?: string;
+  threshold?: string;
+  below?: string;
+  above?: string;
+  current?: string;
+  daily?: string;
+  lead?: string;
+  safety?: string;
+  salary?: string;
+  month?: string;
+  start?: string;
+  end?: string;
+  method?: string;
+  leave?: string;
+  deductions?: string;
+  participants?: string;
+  duration?: string;
+  frequency?: string;
+};
+
 const CONFIG: Record<CalculatorKind, { slug: ToolSlug; related: ToolSlug[]; explanation: string }> = {
   "profit-margin": {
     slug: "profit-margin-calculator",
@@ -73,7 +114,7 @@ const CONFIG: Record<CalculatorKind, { slug: ToolSlug; related: ToolSlug[]; expl
   },
 };
 
-const DEFAULTS: Record<CalculatorKind, Record<string, string>> = {
+const DEFAULTS: Record<CalculatorKind, CalculatorValues> = {
   "profit-margin": { mode: "selling", cost: "", selling: "", margin: "", quantity: "1", currency: "USD" },
   markup: { mode: "markup", cost: "", markup: "", selling: "", quantity: "1", currency: "USD" },
   "break-even": { fixed: "", variable: "", selling: "", target: "", currency: "USD" },
@@ -138,7 +179,7 @@ function newSale(): SaleEntry {
 export function BusinessCalculatorTool({ kind }: { kind: CalculatorKind }) {
   const config = CONFIG[kind];
   const tool = getTool(config.slug);
-  const [values, setValues] = useState<Record<string, string>>(() => ({ ...DEFAULTS[kind] }));
+  const [values, setValues] = useState<CalculatorValues>(() => ({ ...DEFAULTS[kind] }));
   const [sales, setSales] = useState<SaleEntry[]>([{ id: "sale-1", amount: "" }]);
   const currency = values.currency?.trim() || "Currency";
   const get = (key: string) => parseNumber(values[key] ?? "");
